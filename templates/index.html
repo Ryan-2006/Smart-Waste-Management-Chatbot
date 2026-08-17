@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSort AI - Smart Waste Management & Segregation Assistant</title>
+    <meta name="description" content="AI-powered waste identification, segregation guidance, recycling finder, catalog encyclopedia, eco quiz, and user dashboard.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♻️</text></svg>">
+    
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body data-theme="dark">
+
+    <!-- Header Navigation -->
+    <header class="navbar glass-panel">
+        <a href="#" class="brand-logo">
+            <span>♻️</span>
+            <span>EcoSort <span class="highlight">AI</span></span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a class="nav-item active" data-tab="home"><span>🏠</span> Home</a></li>
+            <li><a class="nav-item" data-tab="chatbot"><span>🤖</span> AI Scanner & Chat</a></li>
+            <li><a class="nav-item" data-tab="location"><span>📍</span> Collection Finder</a></li>
+            <li><a class="nav-item" data-tab="catalog"><span>📖</span> Waste Encyclopedia</a></li>
+            <li><a class="nav-item" data-tab="quiz"><span>🎮</span> Eco Quiz</a></li>
+            <li><a class="nav-item" data-tab="dashboard"><span>📊</span> Dashboard</a></li>
+        </ul>
+
+        <div style="display: flex; gap: 0.8rem; align-items: center;">
+            <button id="theme-toggle-btn" class="btn btn-secondary" style="padding: 0.5rem 0.8rem; border-radius: 50%; font-size: 1.2rem;">🌙</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-container">
+
+        <!-- ================= TAB 1: HOME ================= -->
+        <section id="home-tab" class="tab-view active-view">
+            <div class="glass-panel hero-section">
+                <div>
+                    <h1 class="hero-title">Intelligent <span>Waste Segregation</span> Powered by AI</h1>
+                    <p class="hero-subtitle">Instantly identify waste types with computer vision, receive tailored recycling & upcycling instructions, locate hazardous disposal centers, and track your carbon footprint.</p>
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary" onclick="switchTab('chatbot')">
+                            <span>📷</span> Scan Waste Image
+                        </button>
+                        <button class="btn btn-secondary" onclick="switchTab('location')">
+                            <span>📍</span> Find Recycling Drop-Offs
+                        </button>
+                    </div>
+                </div>
+
+                <div style="text-align: center; position: relative;">
+                    <div class="glass-panel" style="padding: 2rem; display: inline-block; transform: rotate(-2deg); border-color: rgba(16,185,129,0.3);">
+                        <div style="font-size: 4rem; margin-bottom: 0.5rem;">📱 📦 🔋 🍾</div>
+                        <div style="font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; color: #34d399;">Instant Waste Recognition</div>
+                        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">Supports Organic, Recyclable, Hazardous & E-Waste</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Grid -->
+            <div style="margin-top: 3rem;">
+                <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.5rem;">🗑️ Waste Categories & Bin Guide</h2>
+                <p style="color: var(--text-muted);">Learn how household materials are classified and segregated.</p>
+
+                <div class="category-grid">
+                    <div class="glass-panel category-card">
+                        <div class="category-icon">🌱</div>
+                        <h3 style="color: #4ade80;">Organic Waste</h3>
+                        <p>Food leftovers, fruit peels, coffee grounds, garden prunings.</p>
+                        <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: bold; color: #4ade80;">Bin Color: Green 🟢</div>
+                    </div>
+
+                    <div class="glass-panel category-card">
+                        <div class="category-icon">♻️</div>
+                        <h3 style="color: #38bdf8;">Recyclable Waste</h3>
+                        <p>PET/HDPE plastic bottles, paper, cardboard delivery boxes, glass jars, aluminum cans.</p>
+                        <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: bold; color: #38bdf8;">Bin Color: Blue / Yellow 🔵</div>
+                    </div>
+
+                    <div class="glass-panel category-card">
+                        <div class="category-icon">⚠️</div>
+                        <h3 style="color: #f87171;">Hazardous Waste</h3>
+                        <p>AA/Lithium batteries, bleach, paints, fluorescent bulbs, unused medicines.</p>
+                        <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: bold; color: #f87171;">Bin Color: Red / Depot 🔴</div>
+                    </div>
+
+                    <div class="glass-panel category-card">
+                        <div class="category-icon">📱</div>
+                        <h3 style="color: #c084fc;">Electronic Waste</h3>
+                        <p>Smartphones, computer chargers, cables, circuit boards, small appliances.</p>
+                        <div style="margin-top: 1rem; font-size: 0.85rem; font-weight: bold; color: #c084fc;">Bin Color: Purple / Special 🟣</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= TAB 2: AI SCANNER & CHATBOT ================= -->
+        <section id="chatbot-tab" class="tab-view">
+            <div class="workspace-split">
+                
+                <!-- Left: Computer Vision Scanner Panel -->
+                <div class="glass-panel scanner-card">
+                    <h2 style="font-family: var(--font-heading); font-size: 1.4rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+                        <span>📷</span> Waste Image Scanner
+                    </h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem;">Upload or capture an image of your item for instant AI identification.</p>
+
+                    <!-- Dropzone -->
+                    <div id="upload-dropzone" class="upload-dropzone">
+                        <div class="dropzone-icon">📥</div>
+                        <div style="font-weight: 600; font-size: 1.05rem;">Drag & drop your waste image here</div>
+                        <div style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">or click to browse files (JPEG, PNG, WEBP)</div>
+                        <input type="file" id="file-input" accept="image/*" style="display: none;">
+                    </div>
+
+                    <!-- Webcam & Sample Action Row -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                        <button id="camera-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+                            <span>🎥</span> Live Camera Capture
+                        </button>
+                        <span style="font-size: 0.82rem; color: var(--text-muted);">Quick Samples:</span>
+                    </div>
+
+                    <!-- Sample Image Chips -->
+                    <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.5rem;">
+                        <span class="chip sample-chip" data-sample="bottle">🍾 Plastic Bottle</span>
+                        <span class="chip sample-chip" data-sample="battery">🔋 AA Battery</span>
+                        <span class="chip sample-chip" data-sample="cardboard">📦 Cardboard Box</span>
+                        <span class="chip sample-chip" data-sample="phone">📱 Old Smartphone</span>
+                    </div>
+
+                    <!-- Image Preview & Overlay Box -->
+                    <div id="preview-container" class="preview-container">
+                        <img id="preview-img" src="" alt="Waste Image Preview">
+                    </div>
+
+                    <!-- Dynamic Scan Results Container -->
+                    <div id="scan-results" style="margin-top: 1.2rem; flex: 1;">
+                        <div style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+                            👈 Upload an image above to receive AI classification and disposal steps.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: AI Waste Assistant Chat Panel -->
+                <div class="glass-panel chat-panel">
+                    <div class="chat-header">
+                        <div class="chat-status-dot"></div>
+                        <div>
+                            <h2 style="font-family: var(--font-heading); font-size: 1.2rem; margin: 0;">AI Waste Assistant</h2>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Ask any question about recycling, bin rules, or eco tips</p>
+                        </div>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages">
+                        <div class="message-row bot-row">
+                            <div class="avatar">🤖</div>
+                            <div class="message-bubble">
+                                Hello! I'm <strong>EcoSort AI</strong>. 👋<br/>
+                                You can ask me how to dispose of any item, find local recycling centers, or upload an image on the left!
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Controls -->
+                    <div class="chat-input-area">
+                        <button id="chat-voice-btn" style="background: transparent; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text-muted);" title="Voice Search">🎤</button>
+                        <input type="text" id="chat-input" placeholder="Type a question (e.g., 'How to recycle AAA batteries?')...">
+                        <button id="chat-send-btn" class="btn btn-primary" style="padding: 0.5rem 1rem;">Send 🚀</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= TAB 3: COLLECTION FINDER ================= -->
+        <section id="location-tab" class="tab-view">
+            <div class="glass-panel" style="padding: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 4px;">📍 Collection Point Finder</h2>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Locate verified recycling centers, scrap yards, e-waste drop boxes, and hazardous depots.</p>
+                    </div>
+                    <div>
+                        <input type="text" id="map-search-input" placeholder="Search facilities by name or address..." style="padding: 0.6rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: rgba(0,0,0,0.2); color: white; width: 280px;">
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="map-controls">
+                    <button class="filter-btn active" data-cat="all">All Facilities</button>
+                    <button class="filter-btn" data-cat="Plastic">♻️ Plastic & Paper</button>
+                    <button class="filter-btn" data-cat="Batteries">⚠️ Hazardous & Batteries</button>
+                    <button class="filter-btn" data-cat="Phones">📱 E-Waste</button>
+                    <button class="filter-btn" data-cat="Food Waste">🌱 Organic / Compost</button>
+                </div>
+
+                <!-- Leaflet Canvas -->
+                <div id="map-container"></div>
+
+                <!-- Facility List Container -->
+                <div style="margin-top: 2rem;">
+                    <h3 style="font-family: var(--font-heading); margin-bottom: 1rem;">🏢 Nearby Facilities List</h3>
+                    <div id="facilities-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= TAB 4: WASTE ENCYCLOPEDIA CATALOG ================= -->
+        <section id="catalog-tab" class="tab-view">
+            <div class="glass-panel" style="padding: 2rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <h2 style="font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 4px;">📖 Household Waste Encyclopedia</h2>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Browse and search 50+ household items with disposal guidelines, bin colors, and eco tips.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                        <input type="text" id="catalog-search" placeholder="Search item (e.g. bottle, battery)..." style="padding: 0.6rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: rgba(0,0,0,0.2); color: white; width: 240px;">
+                        <select id="catalog-filter" style="padding: 0.6rem 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: rgba(0,0,0,0.4); color: white;">
+                            <option value="all">All Categories</option>
+                            <option value="Organic Waste">Organic Waste</option>
+                            <option value="Recyclable Waste">Recyclable Waste</option>
+                            <option value="Hazardous Waste">Hazardous Waste</option>
+                            <option value="Electronic Waste">Electronic Waste</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="catalog-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <!-- Dynamically loaded catalog cards -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= TAB 5: ECO QUIZ GAME ================= -->
+        <section id="quiz-tab" class="tab-view">
+            <div id="quiz-container">
+                <!-- Dynamically loaded quiz container -->
+            </div>
+        </section>
+
+
+        <!-- ================= TAB 6: ECO DASHBOARD ================= -->
+        <section id="dashboard-tab" class="tab-view">
+            <div>
+                <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.4rem;">📊 User Eco Dashboard</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Track your recycling stats, CO₂ emission reductions, and achievement badges.</p>
+
+                <!-- Key Stat Cards -->
+                <div class="stats-grid">
+                    <div class="glass-panel stat-card">
+                        <div class="stat-icon">📷</div>
+                        <div>
+                            <div id="stat-total-scans" class="stat-value">0</div>
+                            <div class="stat-label">Total Items Scanned</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel stat-card">
+                        <div class="stat-icon">♻️</div>
+                        <div>
+                            <div id="stat-items-recycled" class="stat-value">0</div>
+                            <div class="stat-label">Items Recycled</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel stat-card">
+                        <div class="stat-icon">🌱</div>
+                        <div>
+                            <div id="stat-co2-saved" class="stat-value" style="color: #34d399;">0 kg</div>
+                            <div class="stat-label">CO₂ Emissions Diverted</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel stat-card">
+                        <div class="stat-icon">🔥</div>
+                        <div>
+                            <div id="stat-streak" class="stat-value" style="color: #f59e0b;">1 Day</div>
+                            <div class="stat-label">Recycling Streak</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Breakdown & Badges Row -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <!-- Category Breakdown -->
+                    <div class="glass-panel" style="padding: 1.8rem;">
+                        <h3 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 1rem;">📈 Waste Category Breakdown</h3>
+                        <div id="category-bars-container"></div>
+                    </div>
+
+                    <!-- Achievements Badges -->
+                    <div class="glass-panel" style="padding: 1.8rem;">
+                        <h3 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 1rem;">🏆 Eco Achievement Badges</h3>
+                        <div id="eco-badges-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;"></div>
+                    </div>
+                </div>
+
+                <!-- Recent Scan History Log -->
+                <div class="glass-panel" style="padding: 1.8rem;">
+                    <h3 style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 1rem;">📜 Recent Waste Classifications</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Confidence</th>
+                                <th>Recyclability</th>
+                                <th>CO₂ Saved</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Loading scans...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 EcoSort AI — Smart Waste Management & Segregation Platform. Built with Python & Modern AI.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/chatbot.js"></script>
+    <script src="/static/js/scanner.js"></script>
+    <script src="/static/js/map.js"></script>
+    <script src="/static/js/catalog.js"></script>
+    <script src="/static/js/quiz.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+facility_id,name,facility_type,accepted_categories,address,latitude,longitude,phone,hours,rating
+1,EcoCentral Recycling Hub,Integrated Recycling Center,"Plastic, Paper, Glass, Metal","102 Green Valley Way, Downtown",37.7749,-122.4194,"+1 (555) 019-2831","Mon-Sat: 08:00 - 18:00",4.8
+2,CleanEarth Hazardous Waste Depot,Hazardous Facility,"Batteries, Chemicals, Medical Waste","450 Industrial Parkway, North Zone",37.7833,-122.4167,"+1 (555) 014-9922","Tue-Fri: 09:00 - 16:00",4.6
+3,TechCycle E-Waste Collection Point,E-Waste Drop-Off,"Phones, Cables, Electronic Components","88 Innovation Blvd, Tech Park",37.7650,-122.4280,"+1 (555) 018-7744","Mon-Sun: 10:00 - 20:00",4.9
+4,BioCompost & Organics Station,Compost Center,"Food Waste, Garden Waste","12 Community Garden Rd, East Suburbs",37.7580,-122.4050,"+1 (555) 012-3311","Mon-Sat: 07:00 - 17:00",4.7
+5,Metro Glass & Metal Scrap Facility,Scrap Yard & Recycler,"Glass, Metal","310 Ironworks Street, Riverbank",37.7690,-122.4400,"+1 (555) 016-5588","Mon-Fri: 08:00 - 17:00",4.5
+6,City Green Eco-Kiosk (Drop Box),Automated Drop-Box,"Plastic, Paper, Batteries","15 Central Square Mall Entrance",37.7790,-122.4100,"+1 (555) 011-0022","24/7 Access",4.9

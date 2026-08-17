@@ -1,0 +1,19 @@
+{
+  "categories": {
+    "Plastic Water Bottle (PET 1)": {"category": "Recyclable Waste", "subcategory": "Plastic", "co2": 0.15},
+    "Milk Jug (HDPE 2)": {"category": "Recyclable Waste", "subcategory": "Plastic", "co2": 0.18},
+    "Cardboard Delivery Box": {"category": "Recyclable Waste", "subcategory": "Paper", "co2": 0.35},
+    "Newspapers & Magazines": {"category": "Recyclable Waste", "subcategory": "Paper", "co2": 0.28},
+    "Aluminum Beverage Can": {"category": "Recyclable Waste", "subcategory": "Metal", "co2": 0.42},
+    "Glass Food Jar / Bottle": {"category": "Recyclable Waste", "subcategory": "Glass", "co2": 0.25},
+    "Fruit & Vegetable Scraps": {"category": "Organic Waste", "subcategory": "Food Waste", "co2": 0.08},
+    "Coffee Grounds & Tea Bags": {"category": "Organic Waste", "subcategory": "Food Waste", "co2": 0.05},
+    "Garden Leaves & Prunings": {"category": "Organic Waste", "subcategory": "Garden Waste", "co2": 0.06},
+    "Lithium-Ion / AA Batteries": {"category": "Hazardous Waste", "subcategory": "Batteries", "co2": 0.50},
+    "Fluorescent Light Bulb / CFL": {"category": "Hazardous Waste", "subcategory": "Chemicals", "co2": 0.40},
+    "Expired Household Medicines": {"category": "Hazardous Waste", "subcategory": "Medical Waste", "co2": 0.60},
+    "Old Smartphone": {"category": "Electronic Waste", "subcategory": "Phones", "co2": 1.20},
+    "Computer Cables & Chargers": {"category": "Electronic Waste", "subcategory": "Cables", "co2": 0.30},
+    "Electric Kettle / Appliance": {"category": "Electronic Waste", "subcategory": "Electronic Components", "co2": 1.10}
+  }
+}
